@@ -3,19 +3,35 @@ package com.tewahh.moneyempire.managers;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.moneyempire.app.managers.StockMarketManager;
+import com.moneyempire.app.managers.RealEstateManager;
+
+
 public class PlayerManager {
 
     private static double money = 1000;
+    
+    private static int level = 1;
+    private static int prestige = 0;
 
     public static void load(Context context) {
         SharedPreferences prefs = context.getSharedPreferences("PlayerData", Context.MODE_PRIVATE);
         money = Double.longBitsToDouble(prefs.getLong("money", Double.doubleToLongBits(1000)));
-    }
+        level = prefs.getInt("level", 1);
+        prestige = prefs.getInt("prestige", 0);
+        }
 
     public static void save(Context context) {
         SharedPreferences prefs = context.getSharedPreferences("PlayerData", Context.MODE_PRIVATE);
-        prefs.edit().putLong("money", Double.doubleToLongBits(money)).apply();
-    }
+        prefs.edit()
+        .putLong("money", Double.doubleToLongBits(money))
+        .putInt("level", level)
+        .putInt("prestige", prestige)
+        .apply();
+        }
+    
+    public static int getPrestige() { return prestige; }
+
 
     public static double getMoney() {
         return money;
@@ -32,4 +48,30 @@ public class PlayerManager {
         }
         return false;
     }
+    
+    public static double getNetWorth() {
+    double total = money;
+
+    for (var stock : StockMarketManager.stocks) {
+        total += stock.ownedShares * stock.price;
+    }
+
+    for (var property : RealEstateManager.properties) {
+        if (property.owned) total += property.price;
+    }
+
+    return total;
+}
+
+private static int level = 1;
+
+public static void levelUp() {
+    level++;
+}
+
+public static int getLevel() {
+    return level;
+}
+
+
 }

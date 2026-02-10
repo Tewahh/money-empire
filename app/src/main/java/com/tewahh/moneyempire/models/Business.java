@@ -14,8 +14,9 @@ public class Business {
     }
 
     public double getUpgradeCost() {
-        return baseCost * Math.pow(1.5, level);
-    }
+    return baseCost * Math.pow(1.7, level);
+}
+
 
     public double getIncome() {
         return incomePerSecond * level;

@@ -5,6 +5,8 @@ import android.os.Looper;
 
 import com.tewahh.moneyempire.managers.PlayerManager;
 import com.tewahh.moneyempire.managers.BusinessManager;
+import com.moneyempire.app.managers.RealEstateManager;
+import com.moneyempire.app.managers.PrestigeManager;
 
 public class IncomeEngine {
 
@@ -31,8 +33,14 @@ public class IncomeEngine {
     }
 
 
-    public static double getIncomePerSecond() {
-        return incomePerSecond + BusinessManager.getTotalIncome();
-    }
+
+public static double getIncomePerSecond() {
+    return (incomePerSecond 
+        + BusinessManager.getTotalIncome()
+        + RealEstateManager.getTotalRentIncome())
+        * PrestigeManager.getPrestigeMultiplier();
+}
+
+
 
 }

@@ -9,18 +9,18 @@ public class StockPriceEngine {
 
     private static boolean running = false;
 
-        public static void start() {
-                if (running) return;
-                        running = true;
+    public static void start() {
+        if (running) return;
+        running = true;
 
-                                Handler handler = new Handler(Looper.getMainLooper());
-                                        Runnable runnable = new Runnable() {
-                                                    @Override
-                                                                public void run() {
-                                                                                StockMarketManager.updateMarket();
-                                                                                                handler.postDelayed(this, 2000);
-                                                                                                            }
-                                                                                                                    };
-                                                                                                                            handler.post(runnable);
-                                                                                                                                }
-                                                                                                                                }
+        Handler handler = new Handler(Looper.getMainLooper());
+        Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                StockMarketManager.updateMarket();
+                handler.postDelayed(this, 2000);
+            }
+        };
+        handler.post(runnable);
+    }
+}

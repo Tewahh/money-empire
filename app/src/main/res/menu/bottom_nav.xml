@@ -1,0 +1,8 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:title="Home"/>
+    <item android:id="@+id/nav_business" android:title="Business"/>
+    <item android:id="@+id/nav_stocks" android:title="Stocks"/>
+    <item android:id="@+id/nav_crypto" android:title="Crypto"/>
+</menu>
+
+add dependency (com.google.android.material)

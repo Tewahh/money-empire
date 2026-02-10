@@ -10,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.tewahh.moneyempire.R;
 import com.tewahh.moneyempire.economy.IncomeEngine;
 import com.tewahh.moneyempire.managers.PlayerManager;
-import android.content.Intent;
 import com.tewahh.moneyempire.activities.BusinessActivity;
+import android.content.Intent;
 
 import java.text.DecimalFormat;
 
@@ -39,6 +39,20 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.businessButton).setOnClickListener(v -> {
             startActivity(new Intent(this, BusinessActivity.class));
         });
+
+        findViewById(R.id.stockButton).setOnClickListener(v -> {
+    startActivity(new Intent(this, StockMarketActivity.class));
+});
+
+findViewById(R.id.realEstateButton).setOnClickListener(v -> {
+    startActivity(new Intent(this, RealEstateActivity.class));
+});
+if (DailyRewardManager.canClaim(this)) {
+    DailyRewardManager.claim(this);
+}
+
+
+
 
 
         startUIUpdater();
