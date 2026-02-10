@@ -7,15 +7,21 @@
     android:layout_marginBottom="8dp">
 
     <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:id="@+id/stockName"
         android:textSize="18sp"
         android:textColor="#FFFFFF"/>
 
     <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:id="@+id/stockPrice"
         android:textColor="#00FF99"/>
 
     <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:id="@+id/stockOwned"
         android:textColor="#AAAAAA"/>
 
@@ -26,10 +32,14 @@
         android:gravity="center">
 
         <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:id="@+id/buyStock"
             android:text="Buy"/>
 
         <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:id="@+id/sellStock"
             android:text="Sell"
             android:layout_marginStart="10dp"/>

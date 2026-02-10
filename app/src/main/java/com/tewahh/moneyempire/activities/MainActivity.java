@@ -51,6 +51,9 @@ if (DailyRewardManager.canClaim(this)) {
     DailyRewardManager.claim(this);
 }
 
+MobileAds.initialize(this);
+
+
 
 
 
@@ -82,3 +85,14 @@ if (DailyRewardManager.canClaim(this)) {
         PlayerManager.save(this);
     }
 }
+
+
+💳 STEP 1 — IN-APP PURCHASES (REMOVE ADS / BUY CASH)
+Add Google Billing Dependency
+build.gradle
+
+implementation 'com.android.billingclient:billing:6.0.1'
+
+📺 STEP 2 — ADS + REWARDED ADS (ADMOB)
+Add Dependency
+implementation 'com.google.android.gms:play-services-ads:22.6.0'
