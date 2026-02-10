@@ -1,3 +1,5 @@
+package com.moneyempire.app.economy;
+
 public class GlobalMarketSync {
 
     public static void syncStock(String stock, double tradeVolume) {

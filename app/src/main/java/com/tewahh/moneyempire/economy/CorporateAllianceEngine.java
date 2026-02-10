@@ -1,3 +1,5 @@
+package com.moneyempire.app.economy;
+
 public class CorporateAllianceEngine {
 
     public static void resolveAlliances(List<Corporation> corps) {
