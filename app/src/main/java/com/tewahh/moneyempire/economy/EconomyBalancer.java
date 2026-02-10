@@ -1,6 +1,6 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
 
-import com.moneyempire.app.managers.PlayerManager;
+import com.tewahh.moneyempire.managers.PlayerManager;
 
 public class EconomyBalancer {
 

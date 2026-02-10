@@ -1,4 +1,4 @@
-package com.moneyempire.app.models;
+package com.tewahh.moneyempire.models;
 
 import java.util.ArrayList;
 import java.util.List;

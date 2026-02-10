@@ -1,8 +1,8 @@
-package com.moneyempire.app.multiplayer;
+package com.tewahh.moneyempire.multiplayer;
 
-import com.moneyempire.app.managers.StockMarketManager;
-import com.moneyempire.app.managers.CryptoManager;
-import com.moneyempire.app.ai.InvestorAI;
+import com.tewahh.moneyempire.managers.StockMarketManager;
+import com.tewahh.moneyempire.managers.CryptoManager;
+import com.tewahh.moneyempire.ai.InvestorAI;
 
 public class LiveEconomyEngine {
 

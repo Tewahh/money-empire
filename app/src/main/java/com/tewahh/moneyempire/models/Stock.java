@@ -1,4 +1,4 @@
-package com.moneyempire.app.models;
+package com.tewahh.moneyempire.models;
 
 public class Stock {
     public String name;

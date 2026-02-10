@@ -1,11 +1,11 @@
-package com.moneyempire.app.activities;
+package com.tewahh.moneyempire.activities;
 
 import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.moneyempire.app.R;
-import com.moneyempire.app.managers.PlayerManager;
+import com.tewahh.moneyempire.R;
+import com.tewahh.moneyempire.managers.PlayerManager;
 
 public class ProfileActivity extends AppCompatActivity {
 

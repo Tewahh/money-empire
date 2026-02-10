@@ -1,9 +1,9 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
 
 import android.os.Handler;
 import android.os.Looper;
 
-import com.moneyempire.app.managers.StockMarketManager;
+import com.tewahh.moneyempire.managers.StockMarketManager;
 
 public class StockPriceEngine {
 

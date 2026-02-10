@@ -1,4 +1,4 @@
-package com.moneyempire.app.managers;
+package com.tewahh.moneyempire.managers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,4 +11,4 @@ public class NetWorthTracker {
         history.add(PlayerManager.getNetWorth());
     }
 }
-Call this every 10 seconds in MainActivity.
+//Call this every 10 seconds in MainActivity.

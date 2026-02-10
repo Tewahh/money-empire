@@ -1,8 +1,8 @@
-package com.moneyempire.app.firebase;
+package com.tewahh.moneyempire.firebase;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.moneyempire.app.managers.PlayerManager;
+import com.tewahh.moneyempire.managers.PlayerManager;
 
 public class LeaderboardManager {
 

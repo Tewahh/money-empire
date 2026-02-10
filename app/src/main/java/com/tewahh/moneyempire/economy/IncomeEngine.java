@@ -5,8 +5,8 @@ import android.os.Looper;
 
 import com.tewahh.moneyempire.managers.PlayerManager;
 import com.tewahh.moneyempire.managers.BusinessManager;
-import com.moneyempire.app.managers.RealEstateManager;
-import com.moneyempire.app.managers.PrestigeManager;
+import com.tewahh.moneyempire.managers.RealEstateManager;
+import com.tewahh.moneyempire.managers.PrestigeManager;
 
 public class IncomeEngine {
 

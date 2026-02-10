@@ -1,7 +1,7 @@
-package com.moneyempire.app.cloud;
+package com.tewahh.moneyempire.cloud;
 
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.moneyempire.app.managers.PlayerManager;
+import com.tewahh.moneyempire.managers.PlayerManager;
 
 import java.util.HashMap;
 import java.util.Map;

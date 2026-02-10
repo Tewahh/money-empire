@@ -1,6 +1,6 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
 
-import com.moneyempire.app.models.Corporation;
+import com.tewahh.moneyempire.models.Corporation;
 import java.util.List;
 
 public class CorporateWarEngine {

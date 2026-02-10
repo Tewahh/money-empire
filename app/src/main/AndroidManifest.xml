@@ -9,6 +9,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MoneyEmpire">
 
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713"/> <!-- TEST ID -->
+
         <activity
             android:name="com.tewahh.moneyempire.activities.MainActivity"
             android:exported="true">
@@ -22,6 +26,14 @@
 
         <activity
             android:name="com.tewahh.moneyempire.activities.BusinessActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.tewahh.moneyempire.activities.StockMarketActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.tewahh.moneyempire.activities.RealEstateActivity"
             android:exported="false" />
 
 

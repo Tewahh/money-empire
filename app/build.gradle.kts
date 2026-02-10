@@ -35,5 +35,8 @@ android {
 dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(com.google.android.material)
+    implementation("com.google.android.gms:play-services-ads:23.0.0")
+    implementation(libs.firebase.database)
+    implementation(libs.firebase.firestore)
+    implementation(libs.billing)
 }

@@ -1,4 +1,4 @@
-package com.moneyempire.app.events;
+package com.tewahh.moneyempire.events;
 
 public class LiveEventManager {
     public static double getMultiplier() {

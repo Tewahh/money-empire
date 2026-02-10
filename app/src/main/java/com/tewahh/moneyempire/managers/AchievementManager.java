@@ -1,4 +1,4 @@
-package com.moneyempire.app.managers;
+package com.tewahh.moneyempire.managers;
 
 import java.util.HashSet;
 import java.util.Set;

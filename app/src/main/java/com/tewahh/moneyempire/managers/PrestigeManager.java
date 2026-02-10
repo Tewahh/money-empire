@@ -1,4 +1,4 @@
-package com.moneyempire.app.managers;
+package com.tewahh.moneyempire.managers;
 
 public class PrestigeManager {
 

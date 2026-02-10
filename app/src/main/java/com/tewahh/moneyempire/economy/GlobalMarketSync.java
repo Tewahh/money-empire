@@ -1,4 +1,6 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
+
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class GlobalMarketSync {
 

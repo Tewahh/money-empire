@@ -1,6 +1,6 @@
-package com.moneyempire.app.managers;
+package com.tewahh.moneyempire.managers;
 
-import com.moneyempire.app.models.NFT;
+import com.tewahh.moneyempire.models.NFT;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,12 +1,12 @@
-package com.moneyempire.app.adapters;
+package com.tewahh.moneyempire.adapters;
 
 import android.view.*;
 import android.widget.*;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.moneyempire.app.R;
-import com.moneyempire.app.managers.PlayerManager;
-import com.moneyempire.app.models.Crypto;
+import com.tewahh.moneyempire.R;
+import com.tewahh.moneyempire.managers.PlayerManager;
+import com.tewahh.moneyempire.models.Crypto;
 
 import java.text.DecimalFormat;
 import java.util.List;

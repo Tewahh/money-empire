@@ -1,4 +1,4 @@
-package com.moneyempire.app.adapters;
+package com.tewahh.moneyempire.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,9 +7,9 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.moneyempire.app.R;
-import com.moneyempire.app.managers.PlayerManager;
-import com.moneyempire.app.models.Property;
+import com.tewahh.moneyempire.R;
+import com.tewahh.moneyempire.managers.PlayerManager;
+import com.tewahh.moneyempire.models.Property;
 
 import java.text.DecimalFormat;
 import java.util.List;

@@ -1,8 +1,8 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
 
-import com.moneyempire.app.ai.InvestorAI;
-import com.moneyempire.app.managers.StockMarketManager;
-import com.moneyempire.app.managers.CryptoManager;
+import com.tewahh.moneyempire.ai.InvestorAI;
+import com.tewahh.moneyempire.managers.StockMarketManager;
+import com.tewahh.moneyempire.managers.CryptoManager;
 
 public class GlobalEconomySimulator {
 

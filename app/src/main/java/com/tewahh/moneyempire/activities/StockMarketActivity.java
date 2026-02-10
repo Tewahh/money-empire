@@ -1,4 +1,4 @@
-package com.moneyempire.app.activities;
+package com.tewahh.moneyempire.activities;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -7,10 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.moneyempire.app.R;
-import com.moneyempire.app.adapters.StockAdapter;
-import com.moneyempire.app.economy.StockPriceEngine;
-import com.moneyempire.app.managers.StockMarketManager;
+import com.tewahh.moneyempire.R;
+import com.tewahh.moneyempire.adapters.StockAdapter;
+import com.tewahh.moneyempire.economy.StockPriceEngine;
+import com.tewahh.moneyempire.managers.StockMarketManager;
 
 public class StockMarketActivity extends AppCompatActivity {
 

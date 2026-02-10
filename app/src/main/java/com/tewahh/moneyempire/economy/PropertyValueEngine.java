@@ -1,9 +1,9 @@
-package com.moneyempire.app.economy;
+package com.tewahh.moneyempire.economy;
 
 import android.os.Handler;
 import android.os.Looper;
 
-import com.moneyempire.app.managers.RealEstateManager;
+import com.tewahh.moneyempire.managers.RealEstateManager;
 
 public class PropertyValueEngine {
 

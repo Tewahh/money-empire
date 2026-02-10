@@ -1,6 +1,6 @@
-package com.moneyempire.app.managers;
+package com.tewahh.moneyempire.managers;
 
-import com.moneyempire.app.models.Property;
+import com.tewahh.moneyempire.models.Property;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,5 +22,9 @@ public class RealEstateManager {
             if (p.owned) total += p.rentIncome;
         }
         return total;
+    }
+
+    public static List<Property> getProperties() {
+        return properties;
     }
 }

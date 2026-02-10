@@ -1,6 +1,6 @@
-package com.moneyempire.app.ai;
+package com.tewahh.moneyempire.ai;
 
-import com.moneyempire.app.managers.StockMarketManager;
+import com.tewahh.moneyempire.managers.StockMarketManager;
 
 public class InvestorAI {
 

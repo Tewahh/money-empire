@@ -1,8 +1,8 @@
-package com.moneyempire.app.multiplayer;
+package com.tewahh.moneyempire.multiplayer;
 
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.moneyempire.app.managers.StockMarketManager;
-import com.moneyempire.app.managers.CryptoManager;
+import com.tewahh.moneyempire.managers.StockMarketManager;
+import com.tewahh.moneyempire.managers.CryptoManager;
 
 public class RealTimeMarketManager {
 

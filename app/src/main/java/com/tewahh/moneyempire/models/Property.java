@@ -1,16 +1,29 @@
-package com.moneyempire.app.models;
+package com.tewahh.moneyempire.models;
 
 public class Property {
     public String name;
     public double price;
-    public double rentIncome;
+    public int level; // number of units owned
+    public double incomePerSecond;
     public boolean owned;
+    public double rentIncome;
 
-    public Property(String name, double price, double rentIncome) {
+    public Property(String name, double price, double incomePerSecond) {
         this.name = name;
         this.price = price;
-        this.rentIncome = rentIncome;
+        this.incomePerSecond = incomePerSecond;
+        this.level = 0;
         this.owned = false;
+        this.rentIncome = rentIncome;
+
+    }
+
+    public double getUpgradeCost() {
+        return price * Math.pow(1.7, level);
+    }
+
+    public double getIncome() {
+        return incomePerSecond * level;
     }
 
     public void updateValue() {
@@ -18,3 +31,4 @@ public class Property {
         price += growth;
     }
 }
+
