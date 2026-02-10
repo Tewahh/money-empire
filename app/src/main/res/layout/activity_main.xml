@@ -76,6 +76,4 @@ Add Firebase to project
 Tools → Firebase → Realtime Database → Connect 
 -->
 
-add dependency (com.google.android.material)
-
 </LinearLayout>
