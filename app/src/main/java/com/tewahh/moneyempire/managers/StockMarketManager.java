@@ -14,12 +14,23 @@ public class StockMarketManager {
 
     public static List<Stock> stocks = new ArrayList<>();
 
-    public static void init() {
-        stocks.add(new Stock("TechCorp", 100, 5));
-        stocks.add(new Stock("CryptoX", 250, 15));
-        stocks.add(new Stock("GreenEnergy", 80, 3));
-        stocks.add(new Stock("MegaBank", 300, 7));
-        stocks.add(new Stock("AI Labs", 500, 20));
+    public static void initStocks() {
+
+        if (!stocks.isEmpty()) return;
+
+        stocks.add(new Stock("Renault", 120, 5));
+        stocks.add(new Stock("Toyota", 180, 5));
+        stocks.add(new Stock("Mercedes-Benz", 250, 5));
+        stocks.add(new Stock("BMW", 220, 5));
+        stocks.add(new Stock("Ford", 90, 5));
+        stocks.add(new Stock("Volkswagen", 150, 5));
+
+        stocks.add(new Stock("Netflix", 400, 5));
+        stocks.add(new Stock("McDonald's", 320, 5));
+        stocks.add(new Stock("NVIDIA", 600, 5));
+        stocks.add(new Stock("Amazon", 550, 5));
+        stocks.add(new Stock("Intel", 210, 5));
+        stocks.add(new Stock("Nike", 280, 5));
     }
 
     public static void updateMarket() {
@@ -41,10 +52,9 @@ public class StockMarketManager {
         return prices.getOrDefault(asset, 0.0);
     }
 
-    private static List<Business> businesses = new ArrayList<>();
-
-    public static List<Business> getBusinesses() {
-        return businesses;
+    public static List<Stock> getStocks() {
+        initStocks();
+        return stocks;
     }
 
 }

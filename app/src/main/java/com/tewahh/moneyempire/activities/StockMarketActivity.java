@@ -21,7 +21,7 @@ public class StockMarketActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stock_market);
 
-        StockMarketManager.init();
+        StockMarketManager.initStocks();
         StockPriceEngine.start();
 
         RecyclerView recycler = findViewById(R.id.stockRecycler);

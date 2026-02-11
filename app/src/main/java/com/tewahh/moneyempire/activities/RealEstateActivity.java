@@ -21,7 +21,7 @@ public class RealEstateActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_real_estate);
 
-        RealEstateManager.init();
+        RealEstateManager.initProperties();
         PropertyValueEngine.start();
 
         RecyclerView recycler = findViewById(R.id.propertyRecycler);

@@ -18,6 +18,7 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.tewahh.moneyempire.R;
 import com.tewahh.moneyempire.economy.IncomeEngine;
+import com.tewahh.moneyempire.managers.BusinessManager;
 import com.tewahh.moneyempire.managers.DailyRewardManager;
 import com.tewahh.moneyempire.managers.PlayerManager;
 import com.tewahh.moneyempire.managers.RealEstateManager;
@@ -40,9 +41,10 @@ public class MainActivity extends AppCompatActivity {
 
     private Handler handler = new Handler();
 
-    private List<Business> businesses = StockMarketManager.getBusinesses();
+    private List<Business> businesses = BusinessManager.getBusinesses();
     private List<Property> properties = RealEstateManager.getProperties();
-    private List<Stock> stocks = StockMarketManager.stocks;
+    private List<Stock> stocks;
+
 
     private DecimalFormat format = new DecimalFormat("#,###.00");
 
@@ -86,6 +88,8 @@ public class MainActivity extends AppCompatActivity {
         // ---- INIT SECTIONS ----
         setupHomeSection();
         setupBusinessSection();
+        StockMarketManager.initStocks();
+        stocks = StockMarketManager.getStocks();
         setupStockSection();
         setupPropertySection();
 

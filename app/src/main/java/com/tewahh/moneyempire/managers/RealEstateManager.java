@@ -8,7 +8,7 @@ public class RealEstateManager {
 
     public static List<Property> properties = new ArrayList<>();
 
-    public static void init() {
+    public static void initProperties() {
         properties.add(new Property("Small Apartment", 5000, 25));
         properties.add(new Property("Family House", 15000, 75));
         properties.add(new Property("Luxury Condo", 50000, 250));
@@ -30,6 +30,7 @@ public class RealEstateManager {
     }
 
     public static List<Property> getProperties() {
+        initProperties();
         return properties;
     }
 }

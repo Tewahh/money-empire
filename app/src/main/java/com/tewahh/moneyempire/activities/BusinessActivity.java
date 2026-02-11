@@ -16,7 +16,7 @@ public class BusinessActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_business);
 
-        BusinessManager.init();
+        BusinessManager.initBusinesses();
 
         RecyclerView recycler = findViewById(R.id.businessRecycler);
         recycler.setLayoutManager(new LinearLayoutManager(this));
