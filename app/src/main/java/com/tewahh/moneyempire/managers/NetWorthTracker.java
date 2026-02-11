@@ -11,4 +11,4 @@ public class NetWorthTracker {
         history.add(PlayerManager.getNetWorth());
     }
 }
-//Call this every 10 seconds in MainActivity.
+// Call this every 10 seconds in MainActivity.

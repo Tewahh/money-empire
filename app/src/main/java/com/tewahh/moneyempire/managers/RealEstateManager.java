@@ -14,7 +14,12 @@ public class RealEstateManager {
         properties.add(new Property("Luxury Condo", 50000, 250));
         properties.add(new Property("Office Building", 150000, 800));
         properties.add(new Property("Mega Mansion", 500000, 2500));
-    }
+    } 
+
+    // add in a requirment that doesn't allow you to see the next building 
+    // unless you have a certain amount of the building before it built
+
+    
 
     public static double getTotalRentIncome() {
         double total = 0;

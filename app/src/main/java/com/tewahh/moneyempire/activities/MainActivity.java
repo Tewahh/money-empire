@@ -71,14 +71,14 @@ public class MainActivity extends AppCompatActivity {
 
         // ---- BOTTOM NAV ----
         bottomNav = new BottomNavigationView(this);
-        bottomNav.setId(12345); // arbitrary ID
+        bottomNav.setId(12345);
         RelativeLayout.LayoutParams navParams = new RelativeLayout.LayoutParams(
                 RelativeLayout.LayoutParams.MATCH_PARENT,
                 RelativeLayout.LayoutParams.WRAP_CONTENT
         );
         navParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         bottomNav.setLayoutParams(navParams);
-        bottomNav.inflateMenu(R.menu.bottom_nav); // make sure your menu exists
+        bottomNav.inflateMenu(R.menu.bottom_nav);
         rootLayout.addView(bottomNav);
 
         setContentView(rootLayout);
@@ -171,8 +171,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // --------------------
-// BUSINESS SECTION
-// --------------------
+    // BUSINESS SECTION
+    // --------------------
     private void setupBusinessSection(){
         businessSection = new LinearLayout(this);
         businessSection.setOrientation(LinearLayout.VERTICAL);
@@ -185,7 +185,7 @@ public class MainActivity extends AppCompatActivity {
                     () -> b.getUpgradeCost(),
                     () -> {
                         if(PlayerManager.spendMoney(b.getUpgradeCost())){
-                            b.level++; // correct reference
+                            b.level++; 
                             updateUI();
                             Toast.makeText(this, b.name + " upgraded!", Toast.LENGTH_SHORT).show();
                         } else {
@@ -199,8 +199,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // --------------------
-// STOCK SECTION
-// --------------------
+    // STOCK SECTION
+    // --------------------
     private void setupStockSection(){
         stockSection = new LinearLayout(this);
         stockSection.setOrientation(LinearLayout.VERTICAL);
@@ -226,8 +226,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // --------------------
-// PROPERTY SECTION
-// --------------------
+    // PROPERTY SECTION
+    // --------------------
     private void setupPropertySection(){
         propertySection = new LinearLayout(this);
         propertySection.setOrientation(LinearLayout.VERTICAL);

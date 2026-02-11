@@ -30,7 +30,9 @@ public class PlayerManager {
                 .apply();
     }
 
-    public static int getPrestige() { return prestige; }
+    public static int getPrestige() { 
+        return prestige; 
+    }
 
 
     public static double getMoney() {
