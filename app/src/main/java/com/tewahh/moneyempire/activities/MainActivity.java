@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,6 +27,7 @@ import com.tewahh.moneyempire.managers.StockMarketManager;
 import com.tewahh.moneyempire.models.Business;
 import com.tewahh.moneyempire.models.Property;
 import com.tewahh.moneyempire.models.Stock;
+import androidx.core.content.ContextCompat;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -38,15 +40,19 @@ public class MainActivity extends AppCompatActivity {
 
     private LinearLayout homeSection, businessSection, stockSection, propertySection;
     private TextView moneyText, incomeText;
+    private double displayedMoney = 0;
 
     private Handler handler = new Handler();
+    private ScrollView businessScroll;
 
     private List<Business> businesses = BusinessManager.getBusinesses();
     private List<Property> properties = RealEstateManager.getProperties();
     private List<Stock> stocks;
 
 
+
     private DecimalFormat format = new DecimalFormat("#,###.00");
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Add sections to container
         sectionContainer.addView(homeSection);
-        sectionContainer.addView(businessSection);
+        sectionContainer.addView(businessScroll);
         sectionContainer.addView(stockSection);
         sectionContainer.addView(propertySection);
 
@@ -106,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             showSection(id == R.id.nav_home ? homeSection :
-                    id == R.id.nav_businesses ? businessSection :
+                    id == R.id.nav_businesses ? businessScroll :
                             id == R.id.nav_stock ? stockSection :
                                     id == R.id.nav_real_estate ? propertySection : homeSection);
             return true;
@@ -124,19 +130,32 @@ public class MainActivity extends AppCompatActivity {
 
         startIncomeUpdater();
         startUIUpdater();
+        startStockUpdater();
     }
 
     // --------------------
     // SHOW ONLY ONE SECTION
     // --------------------
-    private void showSection(LinearLayout sectionToShow){
-        homeSection.setVisibility(View.GONE);
-        businessSection.setVisibility(View.GONE);
-        stockSection.setVisibility(View.GONE);
-        propertySection.setVisibility(View.GONE);
+    private void showSection(View sectionToShow) {
 
-        sectionToShow.setVisibility(View.VISIBLE);
+        LinearLayout[] sections = {
+                homeSection, businessSection,
+                stockSection, propertySection
+        };
+
+        for (LinearLayout section : sections) {
+            if (section == sectionToShow) {
+
+                section.setAlpha(0f);
+                section.setVisibility(View.VISIBLE);
+                section.animate().alpha(1f).setDuration(250).start();
+
+            } else {
+                section.setVisibility(View.GONE);
+            }
+        }
     }
+
 
     // --------------------
     // HOME SECTION
@@ -178,29 +197,48 @@ public class MainActivity extends AppCompatActivity {
     // BUSINESS SECTION
     // --------------------
     private void setupBusinessSection(){
+        businessScroll = new ScrollView(this);
+
         businessSection = new LinearLayout(this);
         businessSection.setOrientation(LinearLayout.VERTICAL);
-        businessSection.setPadding(16,16,16,16);
+        businessScroll.addView(businessSection);
 
-        // Fill section with businesses
+        businessSection.setPadding(24,24,24,24);
+
+        String currentCategory = "";
+
         for(Business b : businesses){
+
+            if(!b.category.equals(currentCategory)){
+
+                currentCategory = b.category;
+
+                TextView header = new TextView(this);
+                header.setText(currentCategory.toUpperCase());
+                header.setTextColor(Color.parseColor("#00E5FF"));
+                header.setTextSize(18f);
+                header.setTypeface(null, android.graphics.Typeface.BOLD);
+                header.setPadding(0, 32, 0, 16);
+
+                businessSection.addView(header);
+            }
+
             LinearLayout item = createItemLayout(
                     b.name,
-                    () -> b.getUpgradeCost(),
+                    b::getUpgradeCost,
                     () -> {
                         if(PlayerManager.spendMoney(b.getUpgradeCost())){
-                            b.level++; 
+                            b.level++;
                             updateUI();
-                            Toast.makeText(this, b.name + " upgraded!", Toast.LENGTH_SHORT).show();
-                        } else {
-                            Toast.makeText(this, "Not enough money!", Toast.LENGTH_SHORT).show();
                         }
                     },
-                    () -> b.getIncome()
+                    b::getIncome
             );
+
             businessSection.addView(item);
         }
     }
+
 
     // --------------------
     // STOCK SECTION
@@ -210,22 +248,54 @@ public class MainActivity extends AppCompatActivity {
         stockSection.setOrientation(LinearLayout.VERTICAL);
         stockSection.setPadding(16,16,16,16);
 
-        for(Stock s : stocks){
-            LinearLayout item = createItemLayout(
-                    s.name,
-                    () -> s.price,
-                    () -> {
-                        if(PlayerManager.spendMoney(s.price)){
-                            s.ownedShares++;
-                            updateUI();
-                            Toast.makeText(this, s.name + " purchased!", Toast.LENGTH_SHORT).show();
-                        } else {
-                            Toast.makeText(this, "Not enough money!", Toast.LENGTH_SHORT).show();
-                        }
-                    },
-                    () -> 0.0
-            );
-            stockSection.addView(item);
+        for (Stock s : stocks) {
+
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(32,32,32,32);
+            card.setBackgroundColor(Color.parseColor("#171A21"));
+
+            LinearLayout.LayoutParams params =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT);
+            params.setMargins(0,0,0,32);
+            card.setLayoutParams(params);
+
+            TextView nameText = new TextView(this);
+            nameText.setText(s.name);
+            nameText.setTextColor(Color.WHITE);
+            nameText.setTextSize(20f);
+
+            TextView priceText = new TextView(this);
+            priceText.setTextSize(16f);
+
+            double percent =
+                    ((s.price - s.lastPrice) / s.lastPrice) * 100.0;
+
+            priceText.setText("$" + format.format(s.price)
+                    + "  (" + String.format("%.2f", percent) + "%)");
+
+            if (percent >= 0) {
+                priceText.setTextColor(Color.parseColor("#00E676"));
+            } else {
+                priceText.setTextColor(Color.parseColor("#FF5252"));
+            }
+
+            Button buy = new Button(this);
+            buy.setText("Buy Share ($" + format.format(s.price) + ")");
+            buy.setOnClickListener(v -> {
+                if(PlayerManager.spendMoney(s.price)) {
+                    s.ownedShares++;
+                    Toast.makeText(this, "Share purchased!", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+            card.addView(nameText);
+            card.addView(priceText);
+            card.addView(buy);
+
+            stockSection.addView(card);
         }
     }
 
@@ -233,66 +303,135 @@ public class MainActivity extends AppCompatActivity {
     // PROPERTY SECTION
     // --------------------
     private void setupPropertySection(){
+
         propertySection = new LinearLayout(this);
         propertySection.setOrientation(LinearLayout.VERTICAL);
         propertySection.setPadding(16,16,16,16);
 
-        for(Property p : properties){
+        for (Property p : properties) {
+
             LinearLayout item = createItemLayout(
                     p.name,
-                    () -> p.getUpgradeCost(),
+                    p::getUpgradeCost,
+                    null,   // temporary placeholder
+                    p::getIncome
+            );
+
+            LinearLayout finalItem = item;
+
+            item = createItemLayout(
+                    p.name,
+                    p::getUpgradeCost,
                     () -> {
-                        if(PlayerManager.spendMoney(p.getUpgradeCost())){
+
+                        if (PlayerManager.spendMoney(p.getUpgradeCost())) {
+
                             p.level++;
                             updateUI();
-                            Toast.makeText(this, p.name + " upgraded!", Toast.LENGTH_SHORT).show();
+
+                            finalItem.animate()
+                                    .scaleX(1.05f)
+                                    .scaleY(1.05f)
+                                    .setDuration(100)
+                                    .withEndAction(() ->
+                                            finalItem.animate()
+                                                    .scaleX(1f)
+                                                    .scaleY(1f)
+                                                    .setDuration(100)
+                                                    .start()
+                                    ).start();
+
+                            Toast.makeText(this,
+                                    p.name + " upgraded!",
+                                    Toast.LENGTH_SHORT).show();
+
                         } else {
-                            Toast.makeText(this, "Not enough money!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this,
+                                    "Not enough money!",
+                                    Toast.LENGTH_SHORT).show();
                         }
-                    }, 
-                    () -> p.getIncome()
+
+                    },
+                    p::getIncome
             );
+
             propertySection.addView(item);
         }
     }
 
 
+
     // --------------------
     // CREATE ITEM LAYOUT
     // --------------------
-    private LinearLayout createItemLayout(String name, Supplier<Double> getCost, Runnable onClick, Supplier<Double> getIncome){
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.HORIZONTAL);
-        layout.setPadding(8,8,8,8);
-        layout.setBackgroundColor(Color.parseColor("#1E2A38"));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        params.setMargins(0,0,0,16);
-        layout.setLayoutParams(params);
+    private LinearLayout createItemLayout(
+            String name,
+            Supplier<Double> getCost,
+            Runnable onClick,
+            Supplier<Double> getIncome
+    ) {
 
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(32, 32, 32, 32);
+        card.setBackgroundColor(Color.parseColor("#171A21"));
+
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        params.setMargins(0, 0, 0, 32);
+        card.setLayoutParams(params);
+
+        // NAME
         TextView nameText = new TextView(this);
         nameText.setText(name);
         nameText.setTextColor(Color.WHITE);
-        nameText.setTextSize(18f);
-        nameText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT,1f));
+        nameText.setTextSize(20f);
+        nameText.setTypeface(null, android.graphics.Typeface.BOLD);
 
+        // LEVEL
+        TextView levelText = new TextView(this);
+        levelText.setText("Level 0");
+        levelText.setTextColor(Color.parseColor("#9AA4AF"));
+        levelText.setTextSize(14f);
+        levelText.setPadding(0, 8, 0, 0);
+
+        // INCOME
         TextView incomeText = new TextView(this);
-        incomeText.setText("+$" + getIncome.get() + "/sec");
-        incomeText.setTextColor(Color.LTGRAY);
-        incomeText.setPadding(16,0,16,0);
+        incomeText.setText("+ $" + format.format(getIncome.get()) + " / sec");
+        incomeText.setTextColor(Color.parseColor("#00E676"));
+        incomeText.setTextSize(16f);
+        incomeText.setPadding(0, 12, 0, 20);
 
-        Button buyButton = new Button(this);
-        buyButton.setText("Buy ($" + getCost.get().intValue() + ")");
-        buyButton.setOnClickListener(v -> onClick.run());
+        // BUTTON
+        com.google.android.material.button.MaterialButton buyButton =
+                new com.google.android.material.button.MaterialButton(this);
 
-        layout.addView(nameText);
-        layout.addView(incomeText);
-        layout.addView(buyButton);
+        buyButton.setCornerRadius(40);
+        buyButton.setRippleColorResource(android.R.color.white);
 
-        return layout;
+        buyButton.setText("Upgrade ($" + format.format(getCost.get()) + ")");
+        buyButton.setBackgroundColor(Color.parseColor("#00E5FF"));
+        buyButton.setTextColor(Color.BLACK);
+
+        buyButton.setOnClickListener(v -> {
+            onClick.run();
+            levelText.setText("Level Updated");
+            incomeText.setText("+ $" + format.format(getIncome.get()) + " / sec");
+            buyButton.setText("Upgrade ($" + format.format(getCost.get()) + ")");
+        });
+
+        card.addView(nameText);
+        card.addView(levelText);
+        card.addView(incomeText);
+        card.addView(buyButton);
+
+        return card;
     }
+
+
 
     // --------------------
     // UI UPDATES
@@ -305,9 +444,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateUI(){
-        if(moneyText != null) moneyText.setText("$" + (int)PlayerManager.getMoney());
+        if(moneyText != null) animateMoney(PlayerManager.getMoney());
         if(incomeText != null) incomeText.setText("Income/sec: $" + getTotalIncomePerSecond());
     }
+
+    private void animateMoney(double newMoney) {
+
+        android.animation.ValueAnimator animator =
+                android.animation.ValueAnimator.ofFloat(
+                        (float) displayedMoney,
+                        (float) newMoney);
+
+        animator.setDuration(400);
+
+        animator.addUpdateListener(animation -> {
+            float value = (float) animation.getAnimatedValue();
+            moneyText.setText("$" + format.format(value));
+        });
+
+        animator.start();
+
+        displayedMoney = newMoney;
+    }
+
 
     private void startIncomeUpdater(){
         handler.postDelayed(new Runnable() {
@@ -335,4 +494,21 @@ public class MainActivity extends AppCompatActivity {
         super.onPause();
         PlayerManager.save(this);
     }
+
+    private void startStockUpdater() {
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+
+                for (Stock s : stocks) {
+                    s.updatePrice();
+                }
+
+                showSection(stockSection); // force refresh visuals
+                handler.postDelayed(this, 3000);
+            }
+        }, 3000);
+    }
+
 }

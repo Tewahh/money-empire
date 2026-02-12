@@ -14,9 +14,9 @@ public class Property {
         this.incomePerSecond = incomePerSecond;
         this.level = 0;
         this.owned = false;
-        this.rentIncome = rentIncome;
-
+        this.rentIncome = incomePerSecond;
     }
+
 
     public double getUpgradeCost() {
         return price * Math.pow(1.7, level);
