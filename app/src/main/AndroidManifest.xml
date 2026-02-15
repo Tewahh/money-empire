@@ -10,7 +10,7 @@
         android:theme="@style/Theme.MoneyEmpire">
 
         <activity
-            android:name="com.tewahh.moneyempire.activities.MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="true">
 
             <intent-filter>
@@ -19,11 +19,6 @@
             </intent-filter>
 
         </activity>
-
-        <activity
-            android:name="com.tewahh.moneyempire.activities.BusinessActivity"
-            android:exported="false" />
-
 
     </application>
 

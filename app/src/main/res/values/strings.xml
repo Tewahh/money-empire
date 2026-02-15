@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Money Empire</string>
+    <string name="tab_investing">Investing</string>
+    <string name="tab_business">Business</string>
+    <string name="tab_earnings">Earnings</string>
+    <string name="tab_items">Items</string>
+    <string name="tab_profile">Profile</string>
+
+    <string name="sub_shares">Shares</string>
+    <string name="sub_real_estate">Real Estate</string>
+    <string name="sub_crypto">Cryptocurrency</string>
+
+    <string name="my_stock_portfolio">My Stock Portfolio</string>
+
+    <string name="business">Business</string>
+    <string name="business_slots">Business Slots: 0/20</string>
+
+    <string name="start_business">Start a business</string>
+    <string name="business_mergers">Business mergers</string>
+
 </resources>
