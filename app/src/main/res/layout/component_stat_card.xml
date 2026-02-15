@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Card title -->
+        <TextView
+            android:id="@+id/statCardTitle"
+            style="@style/CardTitle"
+            android:text="Total Stocks Value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- Big value -->
+        <TextView
+            android:id="@+id/statCardValue"
+            style="@style/CardValue"
+            android:text="2,886,940,377,409.58"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- Subtitle with gain/loss -->
+        <TextView
+            android:id="@+id/statCardSub"
+            style="@style/CardSub"
+            android:text="+$123,456,789 (per hour)"
+            android:textColor="@color/green"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/card_title"
+            style="@style/CardTitle"
+            android:text="My Stock Portfolio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/card_value"
+            style="@style/CardValue"
+            android:text="2,886,940,377,409.58"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/card_sub"
+            style="@style/CardSub"
+            android:text="+$123,456,789 (per hour)"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

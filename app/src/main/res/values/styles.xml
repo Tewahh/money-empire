@@ -1,0 +1,35 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ==================== Cards ==================== -->
+    <!-- Base reusable card -->
+    <style name="GameCard">
+        <!-- Use MaterialCardView attributes directly in XML instead -->
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <!-- Card Title -->
+    <style name="CardTitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Big value text -->
+    <style name="CardValue">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Small description -->
+    <style name="CardSub">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Screen header title -->
+    <style name="ScreenTitle">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>
