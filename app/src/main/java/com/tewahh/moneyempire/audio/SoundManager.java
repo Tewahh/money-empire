@@ -11,14 +11,6 @@ public class SoundManager {
 
     private MediaPlayer music;
 
-    public void startMusic(Context context) {
-        if (music == null) {
-            music = MediaPlayer.create(context, R.raw.background_music);
-            music.setLooping(true);
-        }
-        music.start();
-    }
-
     public void stopMusic() {
         if (music != null) {
             music.stop();

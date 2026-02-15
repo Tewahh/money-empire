@@ -130,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
 
         startIncomeUpdater();
         startUIUpdater();
-        startStockUpdater();
+//        startStockUpdater();
     }
 
     // --------------------
@@ -138,12 +138,13 @@ public class MainActivity extends AppCompatActivity {
     // --------------------
     private void showSection(View sectionToShow) {
 
-        LinearLayout[] sections = {
-                homeSection, businessSection,
-                stockSection, propertySection
+        View[] sections = {
+                homeSection,
+                businessScroll,
+                stockSection,
+                propertySection
         };
-
-        for (LinearLayout section : sections) {
+        for (View section : sections) {
             if (section == sectionToShow) {
 
                 section.setAlpha(0f);
@@ -495,7 +496,7 @@ public class MainActivity extends AppCompatActivity {
         PlayerManager.save(this);
     }
 
-    private void startStockUpdater() {
+    /*private void startStockUpdater() {
 
         handler.postDelayed(new Runnable() {
             @Override
@@ -509,6 +510,8 @@ public class MainActivity extends AppCompatActivity {
                 handler.postDelayed(this, 3000);
             }
         }, 3000);
-    }
+    }*/
 
 }
+
+
