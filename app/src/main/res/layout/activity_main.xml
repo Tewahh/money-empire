@@ -1,0 +1,139 @@
+<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    android:orientation="vertical"-->
+<!--    android:background="@color/bg_dark"-->
+<!--    android:padding="20dp">-->
+
+<!--    &lt;!&ndash; Home Section &ndash;&gt;-->
+<!--    <LinearLayout-->
+<!--        xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--        xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--        android:orientation="vertical"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:background="#101820">-->
+
+<!--        &lt;!&ndash; Container for sections &ndash;&gt;-->
+<!--        <FrameLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="0dp"-->
+<!--            android:layout_weight="1">-->
+
+<!--            <LinearLayout-->
+<!--                android:id="@+id/homeSection"-->
+<!--                android:orientation="vertical"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent">-->
+
+<!--                <TextView-->
+<!--                    android:id="@+id/titleText"-->
+<!--                    android:text="Money Empire"-->
+<!--                    android:textColor="#00E5FF"-->
+<!--                    android:textSize="28sp"-->
+<!--                    android:textStyle="bold"-->
+<!--                    android:layout_marginBottom="20dp"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"/>-->
+
+<!--                <TextView-->
+<!--                    android:id="@+id/moneyText"-->
+<!--                    android:text="$0"-->
+<!--                    android:textColor="#FFFFFF"-->
+<!--                    android:textSize="26sp"-->
+<!--                    android:layout_marginBottom="10dp"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"/>-->
+
+<!--                <TextView-->
+<!--                    android:id="@+id/incomeText"-->
+<!--                    android:text="Income/sec: $0"-->
+<!--                    android:textColor="#AAAAAA"-->
+<!--                    android:textSize="16sp"-->
+<!--                    android:layout_marginBottom="25dp"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"/>-->
+
+<!--                <Button-->
+<!--                    android:id="@+id/earnButton"-->
+<!--                    android:text="Tap to Earn +$10"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"/>-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:id="@+id/businessSection"-->
+<!--                android:orientation="vertical"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:visibility="gone"-->
+<!--                android:padding="16dp">-->
+<!--                &lt;!&ndash; Dynamically filled in code &ndash;&gt;-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:id="@+id/stockSection"-->
+<!--                android:orientation="vertical"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:visibility="gone"-->
+<!--                android:padding="16dp">-->
+<!--                &lt;!&ndash; Dynamically filled in code &ndash;&gt;-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:id="@+id/realEstateSection"-->
+<!--                android:orientation="vertical"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:visibility="gone"-->
+<!--                android:padding="16dp">-->
+<!--                &lt;!&ndash; Dynamically filled in code &ndash;&gt;-->
+<!--            </LinearLayout>-->
+
+
+<!--        </FrameLayout>-->
+
+<!--        &lt;!&ndash; Bottom Navigation &ndash;&gt;-->
+<!--        <com.google.android.material.bottomnavigation.BottomNavigationView-->
+<!--            android:id="@+id/bottomNav"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:background="#182533"-->
+<!--            app:menu="@menu/bottom_nav"/>-->
+<!--    </LinearLayout>-->
+<!--</LinearLayout>-->
+
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <!-- Section Container -->
+    <FrameLayout
+        android:id="@+id/sectionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNav"/>
+
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/card_dark"
+        app:itemIconTint="@color/nav_selector"
+        app:itemTextColor="@color/nav_selector"
+        app:menu="@menu/bottom_nav"/>
+</RelativeLayout>
+
+<!-- eventually do this -->
+<!--    1️⃣ Upgrade Business items to premium card style-->
+<!--    2️⃣ Add stock % change with green/red visuals-->
+<!--    3️⃣ Add animated money counter-->
+<!--    4️⃣ Add category grouping system (Shops, Transport, etc)-->
+<!--    5️⃣ Add professional theme + typography system-->
