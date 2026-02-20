@@ -1,102 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shares_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="8dp"
+    android:fillViewport="true">
 
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- My Stock Portfolio Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/stock_portfolio_card"
+        <!-- Portfolio Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_portfolio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:cardUseCompatPadding="true"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
 
             <LinearLayout
+                android:id="@+id/card_portfolio_inner"
                 android:orientation="vertical"
-                android:padding="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:padding="16dp">
 
                 <TextView
-                    style="@style/CardTitle"
+                    android:id="@+id/card_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="My Stock Portfolio"
-                    android:id="@+id/stock_portfolio_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
 
                 <TextView
-                    style="@style/CardValue"
-                    android:id="@+id/stock_portfolio_value"
-                    android:text="$2,886,940,377,409.58"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:id="@+id/card_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0.00"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp"/>
 
                 <TextView
-                    style="@style/CardSub"
-                    android:text="+$10,345,000/hr"
-                    android:id="@+id/stock_portfolio_rate"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/green"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:id="@+id/card_subtext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Change: $0.00"
+                    android:textSize="16sp"
+                    android:layout_marginTop="4dp"/>
 
+                <TextView
+                    android:id="@+id/card_income"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Income per hour: $0.00"
+                    android:textSize="16sp"
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
+        </androidx.cardview.widget.CardView>
 
         <!-- Stock Market Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/stock_market_card"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_market"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:cardUseCompatPadding="true"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:orientation="vertical"
-                android:padding="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:padding="16dp">
 
                 <TextView
-                    style="@style/CardTitle"
+                    android:id="@+id/market_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Stock Market"
-                    android:id="@+id/stock_market_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
 
                 <TextView
-                    style="@style/CardSub"
+                    android:id="@+id/market_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="View all available offers"
-                    android:id="@+id/stock_market_sub"
-                    android:layout_marginTop="4dp"
+                    android:textSize="14sp"
+                    android:layout_marginTop="4dp"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/stock_recycler_view"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"/>
             </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
-
 </ScrollView>

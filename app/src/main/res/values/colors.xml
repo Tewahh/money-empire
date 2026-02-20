@@ -13,4 +13,6 @@
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#AAAAAA</color>
     <color name="accent">#6200EE</color>
+    <color name="green_profit">#00C853</color>
+    <color name="red_loss">#D50000</color>
 </resources>
