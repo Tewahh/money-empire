@@ -13,15 +13,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.tewahh.moneyempire.R;
 import com.tewahh.moneyempire.adapters.RealEstateAdapter;
-import com.tewahh.moneyempire.models.RealEstate;
-import java.util.ArrayList;
-import java.util.List;
+import com.tewahh.moneyempire.data.GameManager;
 
 public class RealEstateFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private RealEstateAdapter adapter;
-    private List<RealEstate> realEstateList;
 
     @Nullable
     @Override
@@ -29,14 +26,20 @@ public class RealEstateFragment extends Fragment {
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_real_estate, container, false);
+        View root = inflater.inflate(R.layout.fragment_real_estate, container, false);
 
-        recyclerView = view.findViewById(R.id.realestate_recycler);
+        recyclerView = root.findViewById(R.id.realestate_recycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        adapter = new RealEstateAdapter(realEstateList);
+        adapter = new RealEstateAdapter(GameManager.getMarketRealEstate());
         recyclerView.setAdapter(adapter);
 
-        return view;
+        return root;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        adapter.notifyDataSetChanged();
     }
 }

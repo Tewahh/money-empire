@@ -40,4 +40,25 @@ public class Stock {
     public double getMarketValue() {
         return pricePerUnit * maxSupply;
     }
+
+    public double getProfitLoss() {
+        double currentValue = getTotalValue();
+        double totalSpent = pricePerUnit * amountOwned; // or store actual buy cost
+        return currentValue - totalSpent;
+    }
+
+    // Increase amount owned
+    public void incrementOwned() {
+        amountOwned++;
+    }
+
+    // Increase by custom amount
+    public void addOwned(int amount) {
+        amountOwned += amount;
+    }
+
+    // Optional: getter for cost tracking
+    public void setAmountOwned(int amount) {
+        this.amountOwned = amount;
+    }
 }

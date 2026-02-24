@@ -4,8 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,76 +12,65 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
 import com.tewahh.moneyempire.R;
 import com.tewahh.moneyempire.adapters.CryptoAdapter;
-import com.tewahh.moneyempire.models.Crypto;
-import com.tewahh.moneyempire.utils.MoneyFormatter;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.tewahh.moneyempire.data.GameManager;
 
 public class CryptoFragment extends Fragment {
 
-    private CardView portfolioCard;
-    private TextView portfolioValue, portfolioChange, portfolioIncome;
-
-    private CardView marketCard;
-    private RecyclerView cryptoRecycler;
-
-    private List<Crypto> cryptoList;
+    private TextView portfolioValue, portfolioChange;
+    private RecyclerView recyclerView;
+    private CryptoAdapter adapter;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
         View root = inflater.inflate(R.layout.fragment_crypto, container, false);
 
-        // --- Portfolio Card ---
-        portfolioCard = root.findViewById(R.id.card_portfolio);
-        LinearLayout portfolioInner = portfolioCard.findViewById(R.id.card_portfolio_inner);
-        portfolioValue = portfolioInner.findViewById(R.id.card_value);
-        portfolioChange = portfolioInner.findViewById(R.id.card_subtext);
-        portfolioIncome = portfolioInner.findViewById(R.id.card_income);
+        CardView portfolioCard = root.findViewById(R.id.card_portfolio);
+        LinearLayout inner = portfolioCard.findViewById(R.id.card_portfolio_inner);
 
-        // --- Crypto Market Card ---
-        marketCard = root.findViewById(R.id.card_market);
-        cryptoRecycler = marketCard.findViewById(R.id.crypto_recycler_view);
-        cryptoRecycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        portfolioValue = inner.findViewById(R.id.card_value);
+        portfolioChange = inner.findViewById(R.id.card_subtext);
 
-        setupDummyData();
+        recyclerView = root.findViewById(R.id.crypto_recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        adapter = new CryptoAdapter(GameManager.getMarketCrypto());
+        recyclerView.setAdapter(adapter);
+
         updatePortfolio();
-        cryptoRecycler.setAdapter(new CryptoAdapter(cryptoList));
 
         return root;
     }
 
-    private void setupDummyData() {
-        cryptoList = new ArrayList<>();
-        cryptoList.add(new Crypto("Bitcoin", 150.0, 10, 100, R.drawable.crypto.crypto_bitcoin));
-        cryptoList.add(new Crypto("Ethereum", 2800.0, 2, 50, R.drawable.crypto.crypto_dogecoin));
-        cryptoList.add(new Crypto("DogeCoin", 0.08, 1, 20, R.drawable.crypto.crypto_ethereum));
-    }
-
     private void updatePortfolio() {
+
         double totalValue = 0;
         double totalCost = 0;
-        double incomePerHour = 0; // placeholder
 
-        for (Crypto c : cryptoList) {
+        for (var c : GameManager.getMarketCrypto()) {
             totalValue += c.getTotalValue();
             totalCost += c.getPricePerUnit() * c.getAmountOwned();
-            incomePerHour += c.getAmountOwned() * 0.5; // example hourly gain
         }
 
-        portfolioValue.setText(MoneyFormatter.formatWithDollar(totalValue));
+        portfolioValue.setText("Total: " + totalValue);
 
-        if (totalValue >= totalCost)
-            portfolioChange.setTextColor(getResources().getColor(R.color.green_profit));
-        else
-            portfolioChange.setTextColor(getResources().getColor(R.color.red_loss));
+        double change = totalValue - totalCost;
 
-        portfolioChange.setText("Change: " + MoneyFormatter.formatWithDollar(totalValue - totalCost));
-        portfolioIncome.setText("Income per hour: " + MoneyFormatter.formatWithDollar(incomePerHour));
+        portfolioChange.setText("Change: " + change);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        adapter.notifyDataSetChanged();
+        updatePortfolio();
     }
 }

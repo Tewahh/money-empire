@@ -20,7 +20,9 @@
     <color name="red_loss">#D50000</color>
     <color name="bg">#0f172a</color>
     <color name="card">#1e293b</color>
+    <color name="card_bg">#2e3a4f</color>
     <color name="primary">#60a5fa</color>
     <color name="positive">#22c55e</color>
     <color name="negative">#ef4444</color>
+    <color name="gray">#8E8E8E</color>
 </resources>

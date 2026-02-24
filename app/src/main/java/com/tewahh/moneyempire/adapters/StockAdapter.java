@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tewahh.moneyempire.R;
@@ -36,6 +37,28 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
         Stock stock = list.get(position);
 
         holder.name.setText(stock.getName());
+        holder.icon.setImageResource(stock.getImageResId());
+
+        holder.owned.setText("Owned: " + stock.getAmountOwned());
+
+        holder.totalValue.setText(
+                MoneyFormatter.formatWithDollar(stock.getTotalValue())
+        );
+
+        double profit = stock.getProfitLoss();
+        holder.profit.setText(
+                MoneyFormatter.formatWithDollar(profit)
+        );
+
+        if (profit >= 0) {
+            holder.profit.setTextColor(
+                    ContextCompat.getColor(holder.itemView.getContext(),
+                            R.color.positive));
+        } else {
+            holder.profit.setTextColor(
+                    ContextCompat.getColor(holder.itemView.getContext(),
+                            R.color.negative));
+        }
     }
 
     @Override
@@ -45,11 +68,17 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
 
     static class StockViewHolder extends RecyclerView.ViewHolder {
 
-        TextView name;
+        ImageView icon;
+        TextView name, owned, totalValue, profit;
 
         public StockViewHolder(@NonNull View itemView) {
             super(itemView);
+
+            icon = itemView.findViewById(R.id.stock_icon);
             name = itemView.findViewById(R.id.stock_name);
+            owned = itemView.findViewById(R.id.stock_owned);
+            totalValue = itemView.findViewById(R.id.stock_total_value);
+            profit = itemView.findViewById(R.id.stock_profit);
         }
     }
 }

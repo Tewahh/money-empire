@@ -27,4 +27,8 @@ public class RealEstate {
     public double getTotalValue() {
         return pricePerUnit * amountOwned;
     }
+
+    public void setAmountOwned(int amountOwned) {
+        this.amountOwned = amountOwned;
+    }
 }

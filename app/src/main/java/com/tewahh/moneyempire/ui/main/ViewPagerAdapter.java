@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import com.tewahh.moneyempire.ui.investing.SharesFragment;
-import com.tewahh.moneyempire.ui.investing.EarningsFragment;
+import com.tewahh.moneyempire.ui.main.EarningsFragment;
 import com.tewahh.moneyempire.ui.items.ItemsFragment;
 import com.tewahh.moneyempire.ui.profile.ProfileFragment;
 public class ViewPagerAdapter extends FragmentStateAdapter {

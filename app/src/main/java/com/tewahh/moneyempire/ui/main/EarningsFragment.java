@@ -12,26 +12,73 @@ import androidx.fragment.app.Fragment;
 import android.util.Log;
 import android.widget.LinearLayout;
 import android.graphics.Color;
+import android.widget.TextView;
+
+import com.tewahh.moneyempire.R;
+import com.tewahh.moneyempire.data.GameManager;
+
 
 public class EarningsFragment extends Fragment {
 
-    private static final String TAG = "EarningsFragment";
+    private TextView tvNetWorth;
+    private TextView tvCash;
+    private TextView tvPassiveIncome;
+    private TextView tvStockIncome;
+    private TextView tvCryptoIncome;
+    private TextView tvRealEstateIncome;
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater,
+                             ViewGroup container,
+                             Bundle savedInstanceState) {
 
-        Log.d(TAG, "onCreateView: Inflating fragment");
+        View view = inflater.inflate(R.layout.fragment_earnings, container, false);
 
-        LinearLayout layout = new LinearLayout(getContext());
-        layout.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-        layout.setBackgroundColor(Color.parseColor("#C8E6C9")); // light green
-        layout.setOrientation(LinearLayout.VERTICAL);
+        tvNetWorth = view.findViewById(R.id.tvNetWorth);
+        tvCash = view.findViewById(R.id.tvCash);
+        tvPassiveIncome = view.findViewById(R.id.tvPassiveIncome);
+        tvStockIncome = view.findViewById(R.id.tvStockIncome);
+        tvCryptoIncome = view.findViewById(R.id.tvCryptoIncome);
+        tvRealEstateIncome = view.findViewById(R.id.tvRealEstateIncome);
 
-        return layout;
+        updateUI();
+
+        return view;
+    }
+
+    private void updateUI() {
+
+        double cash = GameManager.getMoney();
+        double totalIncome = GameManager.calculateTotalIncome();
+
+        double stockIncome = calculateStockIncome();
+        double realEstateIncome = calculateRealEstateIncome();
+        double cryptoIncome = 0; // add if you implement crypto yield
+
+        double netWorth = calculateNetWorth();
+
+        tvCash.setText("$" + format(cash));
+        tvPassiveIncome.setText("$" + format(totalIncome) + " / cycle");
+        tvNetWorth.setText("$" + format(netWorth));
+
+        tvStockIncome.setText("$" + format(stockIncome));
+        tvCryptoIncome.setText("$" + format(cryptoIncome));
+        tvRealEstateIncome.setText("$" + format(realEstateIncome));
+    }
+
+    private double calculateStockIncome() {
+        return GameManager.calculateTotalIncome(); // if stocks included
+    }
+
+    private double calculateRealEstateIncome() {
+        return GameManager.calculateTotalIncome();
+    }
+
+    private double calculateNetWorth() {
+        return GameManager.getMoney(); // expand later with asset values
+    }
+
+    private String format(double value) {
+        return String.format("%,.2f", value);
     }
 }

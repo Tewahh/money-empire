@@ -28,7 +28,6 @@ public class InvestingFragment extends Fragment {
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
-        Log.d(TAG, "onCreateView: Inflating layout");
         View root = inflater.inflate(R.layout.fragment_investing, container, false);
 
         viewPager = root.findViewById(R.id.viewPager);
