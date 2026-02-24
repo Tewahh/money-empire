@@ -48,14 +48,10 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
     }
-
     /**
      * Replace the fragment container with the selected fragment.
      */
     private void loadFragment(Fragment fragment) {
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, fragment)
-                .commit();
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, fragment).commit();
     }
 }

@@ -1,73 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/real_estate_scroll"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    tools:context=".ui.investing.RealEstateFragment">
+    android:background="#FF0000" >
 
-    <LinearLayout
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/realestate_recycler"
         android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_gravity="center"
+        android:text="REAL ESTATE TAB WORKING"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp" />
 
-        <!-- Portfolio Card -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card_portfolio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:padding="16dp"
-            app:cardElevation="4dp">
-
-            <LinearLayout
-                android:id="@+id/card_portfolio_inner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/card_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="$0.00"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/card_subtext"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="Change: $0.00"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:id="@+id/card_income"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Income per month: $0.00"
-                    android:textSize="16sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Real Estate Market Card -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card_market"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp"
-            app:cardElevation="4dp">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/real_estate_recycler_view"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
-        </androidx.cardview.widget.CardView>
-
-    </LinearLayout>
-</ScrollView>
+</FrameLayout>

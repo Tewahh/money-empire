@@ -34,8 +34,7 @@ public class CryptoFragment extends Fragment {
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
         View root = inflater.inflate(R.layout.fragment_crypto, container, false);
@@ -60,10 +59,7 @@ public class CryptoFragment extends Fragment {
     }
 
     private void setupDummyData() {
-        cryptoList = new ArrayList<>();
-        cryptoList.add(new Crypto("Bitcoin", 40000.0, 0.1, 2000, R.drawable.crypto_bitcoin));
-        cryptoList.add(new Crypto("Ethereum", 3000.0, 2.0, 400, R.drawable.crypto_ethereum));
-        cryptoList.add(new Crypto("Dogecoin", 0.08, 1000.0, 50, R.drawable.crypto_dogecoin));
+
     }
 
     private void updatePortfolio() {
@@ -71,7 +67,7 @@ public class CryptoFragment extends Fragment {
         double totalCost = 0;
         double incomePerHour = 0; // placeholder
 
-        for(Crypto c : cryptoList) {
+        for (Crypto c : cryptoList) {
             totalValue += c.getTotalValue();
             totalCost += c.getPricePerUnit() * c.getAmountOwned();
             incomePerHour += c.getAmountOwned() * 0.5; // example hourly gain
@@ -79,7 +75,7 @@ public class CryptoFragment extends Fragment {
 
         portfolioValue.setText(MoneyFormatter.formatWithDollar(totalValue));
 
-        if(totalValue >= totalCost)
+        if (totalValue >= totalCost)
             portfolioChange.setTextColor(getResources().getColor(R.color.green_profit));
         else
             portfolioChange.setTextColor(getResources().getColor(R.color.red_loss));

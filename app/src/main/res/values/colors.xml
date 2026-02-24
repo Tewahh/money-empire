@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#6200EE</color>
     <color name="purple_700">#3700B3</color>
@@ -15,4 +15,10 @@
     <color name="accent">#6200EE</color>
     <color name="green_profit">#00C853</color>
     <color name="red_loss">#D50000</color>
+    <color name="bg">#0f172a</color>
+    <color name="card">#1e293b</color>
+    <color name="primary">#60a5fa</color>
+    <color name="positive">#22c55e</color>
+    <color name="negative">#ef4444</color>
+
 </resources>
