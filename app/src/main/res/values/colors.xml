@@ -5,10 +5,13 @@
     <color name="purple_700">#3700B3</color>
     <color name="teal_200">#03DAC5</color>
     <color name="teal_700">#018786</color>
+    
+    
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="red">#D50000</color>
     <color name="green">#00C853</color>
+    
     <color name="bg_dark">#121212</color>
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#AAAAAA</color>
@@ -20,5 +23,4 @@
     <color name="primary">#60a5fa</color>
     <color name="positive">#22c55e</color>
     <color name="negative">#ef4444</color>
-
 </resources>
