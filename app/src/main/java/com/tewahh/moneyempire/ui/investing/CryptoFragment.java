@@ -59,7 +59,10 @@ public class CryptoFragment extends Fragment {
     }
 
     private void setupDummyData() {
-
+        cryptoList = new ArrayList<>();
+        cryptoList.add(new Crypto("Bitcoin", 150.0, 10, 100, R.drawable.crypto.crypto_bitcoin));
+        cryptoList.add(new Crypto("Ethereum", 2800.0, 2, 50, R.drawable.crypto.crypto_dogecoin));
+        cryptoList.add(new Crypto("DogeCoin", 0.08, 1, 20, R.drawable.crypto.crypto_ethereum));
     }
 
     private void updatePortfolio() {

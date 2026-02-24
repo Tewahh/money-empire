@@ -1,4 +1,4 @@
-package com.tewahh.moneyempire.ui.investing;
+package com.tewahh.moneyempire.ui.main;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
