@@ -9,13 +9,10 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.tewahh.moneyempire.R;
 import com.tewahh.moneyempire.data.GameManager;
 import com.tewahh.moneyempire.ui.business.BusinessFragment;
-import com.tewahh.moneyempire.ui.main.EarningsFragment;
+import com.tewahh.moneyempire.ui.earnings.EarningsFragment;
 import com.tewahh.moneyempire.ui.investing.InvestingFragment;
 import com.tewahh.moneyempire.ui.items.ItemsFragment;
 import com.tewahh.moneyempire.ui.profile.ProfileFragment;
-import androidx.viewpager2.widget.ViewPager2;
-import com.google.android.material.tabs.TabLayout;
-import com.google.android.material.tabs.TabLayoutMediator;
 
 public class MainActivity extends AppCompatActivity {
     @Override

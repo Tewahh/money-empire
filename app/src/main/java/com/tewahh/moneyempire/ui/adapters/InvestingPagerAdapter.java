@@ -1,8 +1,12 @@
-package com.tewahh.moneyempire.ui.investing;
+package com.tewahh.moneyempire.ui.adapters;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
+
+import com.tewahh.moneyempire.ui.investing.CryptoFragment;
+import com.tewahh.moneyempire.ui.investing.RealEstateFragment;
+import com.tewahh.moneyempire.ui.investing.SharesFragment;
 
 public class InvestingPagerAdapter extends FragmentStateAdapter {
 

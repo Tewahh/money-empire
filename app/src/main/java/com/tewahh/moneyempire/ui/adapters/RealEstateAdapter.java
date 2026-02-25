@@ -1,4 +1,4 @@
-package com.tewahh.moneyempire.adapters;
+package com.tewahh.moneyempire.ui.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tewahh.moneyempire.R;
-import com.tewahh.moneyempire.models.RealEstate;
+import com.tewahh.moneyempire.domain.model.RealEstate;
 import com.tewahh.moneyempire.utils.MoneyFormatter;
 
 import java.util.List;

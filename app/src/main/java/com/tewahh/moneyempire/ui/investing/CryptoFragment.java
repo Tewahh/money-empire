@@ -16,7 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.tewahh.moneyempire.R;
-import com.tewahh.moneyempire.adapters.CryptoAdapter;
+import com.tewahh.moneyempire.ui.adapters.CryptoAdapter;
 import com.tewahh.moneyempire.data.GameManager;
 
 public class CryptoFragment extends Fragment {

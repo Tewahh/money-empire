@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "806442783117",
+    "project_id": "money-empire-ffa60",
+    "storage_bucket": "money-empire-ffa60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806442783117:android:284b6f11bd096664deedc4",
+        "android_client_info": {
+          "package_name": "com.tewahh.moneyempire"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAptRCAzvMCD2RkpTyDbQ1CxR-LRm0B4Cw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

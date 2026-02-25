@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.tewahh.moneyempire.models.Stock;
-import com.tewahh.moneyempire.models.Crypto;
-import com.tewahh.moneyempire.models.RealEstate;
+import com.tewahh.moneyempire.domain.model.Stock;
+import com.tewahh.moneyempire.domain.model.Crypto;
+import com.tewahh.moneyempire.domain.model.RealEstate;
 import com.tewahh.moneyempire.R;
 
 import java.lang.reflect.Type;
@@ -40,10 +40,18 @@ public class GameManager {
         if (!marketStocks.isEmpty()) return;
 
         // STOCKS
-        marketStocks.add(new Stock("Apple", 2000, 0, 10000, R.drawable.stock_apple));
-        marketStocks.add(new Stock("Google", 2800, 0, 10000, R.drawable.stock_google));
-        marketStocks.add(new Stock("Amazon", 3400, 0, 10000, R.drawable.stock_amazon));
-        marketStocks.add(new Stock("Tesla", 700, 0, 10000, R.drawable.stock_tesla));
+        marketStocks.add(new Stock(
+                "apple",
+                "Apple",
+                2000,
+                0,
+                10000,
+                R.drawable.stock_apple
+        ));
+
+        marketStocks.add(new Stock("google", "Google",2800,0,10000,R.drawable.stock_google));
+        marketStocks.add(new Stock("amazon","Amazon",3400,0,10000, R.drawable.stock_amazon));
+        marketStocks.add(new Stock("tesla", "Tesla", 700, 0, 10000, R.drawable.stock_tesla));
 
         // CRYPTO
         marketCrypto.add(new Crypto("btc", "Bitcoin", 45000, 0, R.drawable.crypto_bitcoin));
@@ -51,8 +59,8 @@ public class GameManager {
         marketCrypto.add(new Crypto("doge", "Dogecoin", 0.08, 0, R.drawable.crypto_dogecoin));
 
         // REAL ESTATE
-        marketRealEstate.add(new RealEstate("Apartment", 500000, 0, 10000, R.drawable.realestate_apartment));
-        marketRealEstate.add(new RealEstate("Beach House", 1200000, 0, 5000, R.drawable.realestate_beachhouse));
+        marketRealEstate.add(new RealEstate("apt_01", "Apartment", 500000, 0, 10000, R.drawable.realestate_apartment));
+        marketRealEstate.add(new RealEstate("apt_02", "Beach House", 1200000, 0, 5000, R.drawable.realestate_beachhouse));
 
         syncOwnership();
     }

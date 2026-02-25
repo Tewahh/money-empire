@@ -1,18 +1,19 @@
-package com.tewahh.moneyempire.adapters;
+package com.tewahh.moneyempire.ui.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tewahh.moneyempire.R;
-import com.tewahh.moneyempire.models.Stock;
-import com.tewahh.moneyempire.utils.MoneyFormatter;
+import com.tewahh.moneyempire.core.EconomyManager;
+import com.tewahh.moneyempire.data.PlayerRepository;
+import com.tewahh.moneyempire.domain.model.Stock;
 
 import java.util.List;
 
@@ -34,31 +35,26 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
 
     @Override
     public void onBindViewHolder(@NonNull StockViewHolder holder, int position) {
+
         Stock stock = list.get(position);
 
         holder.name.setText(stock.getName());
         holder.icon.setImageResource(stock.getImageResId());
 
-        holder.owned.setText("Owned: " + stock.getAmountOwned());
+        int owned = PlayerRepository.getOwnedAmount(stock.getId());
+        holder.owned.setText("Owned: " + owned);
 
-        holder.totalValue.setText(
-                MoneyFormatter.formatWithDollar(stock.getTotalValue())
-        );
+        holder.btnBuy.setOnClickListener(v -> {
+            if (EconomyManager.buy(stock, 1)) {
+                notifyItemChanged(position);
+            }
+        });
 
-        double profit = stock.getProfitLoss();
-        holder.profit.setText(
-                MoneyFormatter.formatWithDollar(profit)
-        );
-
-        if (profit >= 0) {
-            holder.profit.setTextColor(
-                    ContextCompat.getColor(holder.itemView.getContext(),
-                            R.color.positive));
-        } else {
-            holder.profit.setTextColor(
-                    ContextCompat.getColor(holder.itemView.getContext(),
-                            R.color.negative));
-        }
+        holder.btnSell.setOnClickListener(v -> {
+            if (EconomyManager.sell(stock, 1)) {
+                notifyItemChanged(position);
+            }
+        });
     }
 
     @Override
@@ -66,10 +62,13 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
         return list.size();
     }
 
+    // ================= VIEW HOLDER =================
+
     static class StockViewHolder extends RecyclerView.ViewHolder {
 
         ImageView icon;
         TextView name, owned, totalValue, profit;
+        Button btnBuy, btnSell;
 
         public StockViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -79,6 +78,9 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
             owned = itemView.findViewById(R.id.stock_owned);
             totalValue = itemView.findViewById(R.id.stock_total_value);
             profit = itemView.findViewById(R.id.stock_profit);
+
+            btnBuy = itemView.findViewById(R.id.btnBuy);
+            btnSell = itemView.findViewById(R.id.btnSell);
         }
     }
 }

@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tewahh.moneyempire.R;
-import com.tewahh.moneyempire.adapters.RealEstateAdapter;
+import com.tewahh.moneyempire.ui.adapters.RealEstateAdapter;
 import com.tewahh.moneyempire.data.GameManager;
 
 public class RealEstateFragment extends Fragment {
